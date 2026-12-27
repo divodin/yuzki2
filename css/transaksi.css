@@ -1,0 +1,591 @@
+:root {
+  --bg-mint: #eafef8;
+  --primary-teal: #1bb5a6;
+  --action-teal: #0b7b70;
+  --action-teal-hover: #08635a;
+  --dark-teal: #006a61;
+  --soft-teal: #def2ed;
+  --item-mint: #e4f8f3;
+  --dark-ink: #0d1f1c;
+  --muted-teal: #3c4947;
+  --sidebar-width: 245px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-mint);
+  color: var(--dark-ink);
+  overflow-x: hidden;
+}
+
+/* Color Helpers */
+.text-primary-teal { color: var(--primary-teal) !important; }
+.text-dark-teal { color: var(--dark-teal) !important; }
+.text-dark-ink { color: var(--dark-ink) !important; }
+.text-muted-teal { color: var(--muted-teal) !important; }
+.bg-dark-teal { background-color: var(--dark-teal) !important; }
+.border-teal-subtle { border-color: var(--soft-teal) !important; }
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  z-index: 1030;
+}
+
+.brand-header {
+  background-color: var(--primary-teal);
+  height: 60px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+}
+
+#sidebarNav .nav-link {
+  color: var(--muted-teal);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+#sidebarNav .nav-link:hover {
+  background-color: var(--item-mint);
+  color: var(--dark-teal);
+}
+
+#sidebarNav .nav-link.active {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(27, 181, 166, 0.25);
+}
+
+/* Kas Laci */
+.kas-laci-card {
+  background-color: var(--item-mint);
+}
+
+.kas-icon {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(27, 181, 166, 0.2);
+}
+
+.kas-label { font-size: 11px; color: var(--muted-teal); }
+.kas-value { font-size: 12px; color: var(--dark-ink); }
+.kas-sub { font-size: 10px; color: var(--muted-teal); }
+
+/* Top Header */
+.top-header {
+  min-height: 60px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.status-text {
+  font-size: 11px;
+}
+
+/* Cards & KPI */
+.custom-card {
+  box-shadow: 0 4px 20px -4px rgba(27, 181, 166, 0.1);
+}
+
+.kpi-icon-teal {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(0, 106, 97, 0.12);
+}
+
+.kpi-icon-mint {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(147, 240, 228, 0.45);
+}
+
+.kpi-label {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+/* Form Kasir & Keranjang */
+.icon-square-teal {
+  width: 34px;
+  height: 34px;
+  background-color: var(--primary-teal);
+}
+
+.field-label {
+  color: var(--dark-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 6px;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-leading-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7c948e;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pos-input,
+.pos-select {
+  background-color: var(--item-mint);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px 10px 36px;
+  font-size: 14px;
+  color: var(--dark-ink);
+}
+
+.pos-select {
+  background-color: var(--soft-teal);
+  font-size: 15px;
+}
+
+.pos-input::placeholder {
+  color: #92aba5;
+}
+
+.pos-input:focus,
+.pos-select:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-teal);
+  box-shadow: 0 0 0 0.2rem rgba(27, 181, 166, 0.2);
+}
+
+.order-type-toggle {
+  background-color: var(--item-mint);
+}
+
+.order-type-btn {
+  color: var(--muted-teal);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: none;
+}
+
+.order-type-btn.active {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(27, 181, 166, 0.25);
+}
+
+.qty-box {
+  background-color: var(--item-mint);
+}
+
+.qty-subtext {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6c7a77;
+}
+
+.qty-btn-minus {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--soft-teal);
+  color: var(--dark-ink);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.qty-btn-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.qty-btn-plus:hover {
+  background-color: var(--dark-teal);
+  color: #ffffff;
+}
+
+.qty-value {
+  min-width: 28px;
+  font-size: 16px;
+  color: var(--dark-teal);
+}
+
+.btn-add-order {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  font-size: 15px;
+  border: none;
+}
+
+.btn-add-order:hover {
+  background-color: var(--dark-teal);
+  color: #ffffff;
+}
+
+.cart-icon-badge {
+  width: 34px;
+  height: 34px;
+  background-color: var(--soft-teal);
+}
+
+.cart-count-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6c7a77;
+}
+
+.btn-clear-cart {
+  color: #ba1a1a;
+  font-size: 12px;
+  border: none;
+}
+
+.btn-clear-cart:hover {
+  background-color: rgba(186, 26, 26, 0.08);
+  color: #93000a;
+}
+
+.empty-cart-box {
+  background-color: var(--item-mint);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--dark-ink);
+}
+
+.cart-item-card {
+  background-color: var(--item-mint);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.subtotal-box {
+  background-color: var(--soft-teal);
+}
+
+.subtotal-label {
+  font-size: 14px;
+  color: var(--muted-teal);
+}
+
+.subtotal-amount {
+  font-size: 24px;
+  color: var(--dark-teal);
+  letter-spacing: -0.02em;
+}
+
+.cash-input-wrap {
+  background-color: var(--item-mint);
+}
+
+.cash-prefix {
+  font-size: 20px;
+  color: var(--dark-teal);
+}
+
+.cash-input {
+  font-size: 24px;
+  color: var(--dark-ink);
+}
+
+.change-box {
+  background-color: rgba(147, 240, 228, 0.5);
+}
+
+.change-icon-circle {
+  width: 38px;
+  height: 38px;
+  background-color: var(--primary-teal);
+}
+
+.change-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #006f66;
+}
+
+.change-amount {
+  font-size: 24px;
+  color: #006f66;
+  letter-spacing: -0.02em;
+}
+
+.btn-add-tx {
+  background-color: var(--soft-teal);
+  color: var(--dark-ink);
+  font-size: 15px;
+  border: none;
+}
+
+.btn-add-tx:hover {
+  background-color: #cbe7e0;
+  color: var(--dark-ink);
+}
+
+.btn-show-receipt {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  font-size: 15px;
+  border: none;
+}
+
+.btn-show-receipt:hover {
+  background-color: var(--dark-teal);
+  color: #ffffff;
+}
+
+/* 1. Popup Transaksi Berhasil Ditambahkan */
+.success-popup-dialog {
+  max-width: 440px;
+}
+
+.success-popup-card {
+  background-color: #ffffff;
+  border-radius: 28px !important;
+  padding: 32px 24px 28px;
+  box-shadow: 0 24px 48px -12px rgba(13, 31, 28, 0.22);
+}
+
+.success-cart-badge {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background-color: #dff5ef;
+  color: var(--action-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.success-popup-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--dark-ink);
+  letter-spacing: -0.02em;
+}
+
+.btn-mengerti {
+  background-color: var(--action-teal);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 13px 20px;
+  border: none;
+}
+
+.btn-mengerti:hover {
+  background-color: var(--action-teal-hover);
+  color: #ffffff;
+}
+
+/* 2. Modal Struk Pembayaran */
+.receipt-modal-dialog {
+  max-width: 410px;
+}
+
+.receipt-modal-card {
+  background-color: #ffffff;
+  border-radius: 28px !important;
+  box-shadow: 0 24px 48px -12px rgba(13, 31, 28, 0.25);
+  overflow: hidden;
+}
+
+.receipt-body {
+  padding: 20px 22px 24px;
+}
+
+.receipt-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e6f5f1;
+  color: #3d6961;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.receipt-close-btn:hover {
+  background-color: #d2ece5;
+  color: var(--dark-ink);
+}
+
+.receipt-brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background-color: #16b3a3;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.receipt-store-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--dark-ink);
+  letter-spacing: -0.02em;
+}
+
+.receipt-store-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #10a394;
+  letter-spacing: 0.4px;
+}
+
+.receipt-store-addr {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7c8d8a;
+}
+
+.receipt-dashed {
+  border-top: 1px dashed #d6e6e2;
+  opacity: 1;
+}
+
+.text-receipt-teal {
+  color: #10a394 !important;
+}
+
+.receipt-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark-ink);
+}
+
+.receipt-item-sub {
+  font-size: 12px;
+  color: #7c8d8a;
+}
+
+.receipt-item-subtotal {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark-ink);
+}
+
+.receipt-total-label {
+  font-size: 14px;
+  color: var(--dark-ink);
+}
+
+.receipt-total-value {
+  font-size: 22px;
+  color: #10a394;
+  letter-spacing: -0.02em;
+}
+
+.receipt-change-label {
+  font-size: 12px;
+  color: #10a394;
+  letter-spacing: 0.3px;
+}
+
+.receipt-change-value {
+  font-size: 15px;
+  color: #10a394;
+}
+
+.receipt-thanks-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark-ink);
+}
+
+.receipt-thanks-sub {
+  font-size: 11px;
+  color: #7c8d8a;
+}
+
+.btn-print-thermal {
+  background-color: #14b0a0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: none;
+}
+
+.btn-print-thermal:hover {
+  background-color: var(--action-teal);
+  color: #ffffff;
+}
+
+.btn-close-receipt {
+  background-color: #e6f5f1;
+  color: #264943;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 11px 16px;
+  border: none;
+}
+
+.btn-close-receipt:hover {
+  background-color: #d2ece5;
+  color: var(--dark-ink);
+}
+
+/* Mode Cetak Struk */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receiptModal,
+  #receiptModal * {
+    visibility: visible;
+  }
+
+  #receiptModal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .receipt-close-btn,
+  .btn-print-thermal,
+  .btn-close-receipt {
+    display: none !important;
+  }
+}

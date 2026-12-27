@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk - YuzkiPOS</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/produk.css">
+</head>
+<body>
+
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar (Desktop: Sticky, Mobile: Offcanvas) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white shadow-sm d-flex flex-column justify-content-between" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+      <div>
+        <!-- Brand Header -->
+        <div class="brand-header d-flex align-items-center justify-content-between px-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="brand-logo bg-white rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+              <i class="bi bi-shop text-primary-teal fs-5"></i>
+            </div>
+            <span class="text-white fw-semibold fs-6" id="sidebarMenuLabel">YuzkiPOS</span>
+          </div>
+          <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav flex-column p-3 gap-1" id="sidebarNav">
+          <a href="dashboard.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-house-door"></i>
+            <span>Beranda</span>
+          </a>
+          <a href="produk.html" class="nav-link active d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Produk</span>
+          </a>
+          <a href="transaksi.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-receipt"></i>
+            <span>Transaksi</span>
+          </a>
+          <a href="laporan.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Kas Laci & Keluar -->
+      <div class="p-3 d-flex flex-column gap-2">
+        <div class="kas-laci-card rounded-3 p-3 d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="kas-icon rounded-circle d-flex align-items-center justify-content-center">
+              <i class="bi bi-wallet2 text-dark-teal"></i>
+            </div>
+            <div>
+              <div class="kas-label fw-bold">Kas Laci</div>
+              <div class="kas-value fw-bold" id="saldoKas" data-saldo="Rp 450.000">Rp 450.000</div>
+              <div class="kas-sub">Saldo saat ini</div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-link text-dark-teal p-0" id="toggleSaldoBtn" title="Sembunyikan/Tampilkan Saldo">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <a href="login.html" class="nav-link text-danger fw-bold d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <!-- Top Header -->
+      <header class="top-header sticky-top d-flex align-items-center justify-content-between px-3 px-lg-4 shadow-sm">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+          <button class="btn btn-light border-0 d-lg-none p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Buka menu">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 gap-sm-3 text-muted-teal small fw-semibold">
+            <div class="d-flex align-items-center gap-1 gap-sm-2">
+              <i class="bi bi-calendar3"></i>
+              <span id="liveDate">Kamis, 24 Des 2026</span>
+            </div>
+            <div class="d-none d-sm-flex align-items-center gap-2">
+              <i class="bi bi-clock"></i>
+              <span id="liveClock">11:04</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3 border-start border-teal-subtle ps-2 ps-sm-3">
+          <div class="avatar rounded-circle bg-dark-teal text-white d-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="d-none d-sm-block lh-sm">
+            <div class="fw-bold text-dark-ink small" id="kasirName">Kasir: Yuzki</div>
+            <div class="text-dark-teal fw-semibold status-text">Shift Siang • Online</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="container-fluid p-3 p-lg-4 flex-grow-1">
+        <!-- Search & Category Filter Bar -->
+        <div class="card border-0 rounded-4 custom-card p-3 mb-3">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg-5">
+              <div class="position-relative">
+                <i class="bi bi-search search-icon"></i>
+                <input
+                  type="text"
+                  id="searchProduct"
+                  class="form-control search-input rounded-3 border-0"
+                  placeholder="Cari nama menu, ID, atau kategori..."
+                >
+              </div>
+            </div>
+            <div class="col-12 col-lg-7">
+              <div class="d-flex flex-wrap gap-2" id="categoryFilters">
+                <button type="button" class="btn btn-sm filter-pill active rounded-3 px-3 py-2 fw-bold" data-category="all">
+                  Semua Menu (<span id="totalMenuCount">0</span>)
+                </button>
+                <button type="button" class="btn btn-sm filter-pill rounded-3 px-3 py-2 fw-semibold" data-category="Makanan">
+                  Makanan
+                </button>
+                <button type="button" class="btn btn-sm filter-pill rounded-3 px-3 py-2 fw-semibold" data-category="Minuman">
+                  Minuman
+                </button>
+                <button type="button" class="btn btn-sm filter-pill rounded-3 px-3 py-2 fw-semibold" data-category="Snack & Gorengan">
+                  Snack &amp; Gorengan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Title & Add Button -->
+        <div class="row g-3 align-items-center justify-content-between mb-3">
+          <div class="col-12 col-sm-auto">
+            <h1 class="page-title fw-bold text-dark-ink mb-0">Daftar Menu</h1>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button type="button" class="btn btn-teal text-white fw-semibold rounded-3 px-3 py-2 d-inline-flex align-items-center justify-content-center gap-2 shadow-sm w-100 w-sm-auto" id="btnOpenAddModal">
+              <i class="bi bi-plus-circle"></i>
+              <span>Tambah Menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Stats Banner -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 h-100">
+              <div class="row g-3 align-items-center">
+                <div class="col-auto">
+                  <div class="kpi-icon-safe rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-shield-check text-dark-teal fs-4"></i>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="text-muted-teal fw-bold kpi-label text-uppercase">STATUS AMAN</div>
+                  <div class="kpi-value fw-bolder text-dark-teal" id="kpiAmanValue">100% Siap</div>
+                  <div class="text-dark-teal fw-bold kpi-sub d-flex align-items-center gap-1" id="kpiAmanDesc">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Tidak ada stok kritis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 h-100">
+              <div class="row g-3 align-items-center">
+                <div class="col-auto">
+                  <div class="kpi-icon-value rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-cash-coin text-warning-dark fs-4"></i>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="text-muted-teal fw-bold kpi-label text-uppercase">ESTIMASI NILAI JUAL</div>
+                  <div class="kpi-value fw-bolder text-dark-ink" id="kpiEstJual">Rp 0</div>
+                  <div class="text-warning-dark fw-bold kpi-sub" id="kpiLabaBersih">Laba bersih ~Rp 0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card Grid (Rendered by jQuery) -->
+        <div class="row g-3" id="productGrid"></div>
+
+        <!-- Empty State -->
+        <div class="text-center py-5 d-none" id="emptyState">
+          <i class="bi bi-search fs-1 text-muted-teal d-block mb-2"></i>
+          <div class="fw-semibold text-dark-ink">Menu tidak ditemukan</div>
+          <div class="small text-muted-teal">Coba ubah kata kunci pencarian atau pilih kategori lain.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 1. Modal Tambah / Ubah Menu -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable custom-modal-dialog">
+      <div class="modal-content main-modal-card border-0">
+        <form id="productForm" class="w-100">
+          <!-- Header -->
+          <div class="custom-modal-header">
+            <div class="row g-2 align-items-center">
+              <div class="col-auto">
+                <div class="icon-square-with-plus" id="modalHeaderIconBox">
+                  <i class="bi bi-plus-lg text-white fs-5" id="modalHeaderIcon"></i>
+                </div>
+              </div>
+              <div class="col">
+                <h5 class="tambah-menu-baru mb-0" id="productModalLabel">Tambah Menu Baru</h5>
+                <div class="masukkan-detail-menu" id="productModalSubtitle">Masukkan detail menu untuk katalog Kantin Yuzki Mak Ti</div>
+              </div>
+              <div class="col-auto">
+                <button type="button" class="btn btn-sm btn-close-custom" data-bs-dismiss="modal" aria-label="Tutup">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="main-modal-form-body">
+            <input type="hidden" id="editIndex">
+            <input type="hidden" id="existingImageData">
+
+            <!-- Foto Menu -->
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="prodImageFile" class="form-label modal-field-label">Foto Menu</label>
+                <label for="prodImageFile" class="dropzone-container d-flex flex-column align-items-center justify-content-center w-100 text-center" id="dropzoneBox">
+                  <img id="dropzonePreview" src="" alt="Pratinjau foto menu" class="dropzone-preview rounded-3 mb-2 d-none">
+                  <i class="bi bi-camera text-dark-teal fs-2 mb-1" id="dropzoneIcon"></i>
+                  <div class="pilih-foto" id="dropzoneText">Pilih foto</div>
+                  <div class="format-foto" id="dropzoneSubtext">Format JPG/PNG , maksimal 5MB</div>
+                </label>
+                <input type="file" id="prodImageFile" accept="image/png,image/jpeg" class="d-none">
+              </div>
+            </div>
+
+            <!-- Nama Menu & Kode ID -->
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="prodName" class="form-label modal-field-label">Nama Menu</label>
+                <input type="text" class="form-control modal-input" id="prodName" required placeholder="Misal: Tempe Mendoan, Nasi Pecel">
+              </div>
+            </div>
+
+            <!-- Kategori & Satuan -->
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="prodCategory" class="form-label modal-field-label">Kategori Menu</label>
+                <select class="form-select modal-input" id="prodCategory" required>
+                  <option value="" selected disabled>Kategori</option>
+                  <option value="Makanan">Makanan</option>
+                  <option value="Minuman">Minuman</option>
+                  <option value="Snack & Gorengan">Snack &amp; Gorengan</option>
+                </select>
+              </div>
+              <!-- <div class="col-12 col-sm-5">
+                <label for="prodUnit" class="form-label modal-field-label">Satuan</label>
+                <input type="text" class="form-control modal-input" id="prodUnit" required placeholder="Porsi / Botol / Gelas">
+              </div> -->
+            </div>
+
+            <!-- Harga Beli & Harga Jual -->
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="prodBuyPrice" class="form-label modal-field-label">Harga Beli (Rp)</label>
+                <input type="number" class="form-control modal-input" id="prodBuyPrice" min="0" required placeholder="5000">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="prodSellPrice" class="form-label modal-field-label">Harga Jual (Rp)</label>
+                <input type="number" class="form-control modal-input" id="prodSellPrice" min="0" required placeholder="7000">
+              </div>
+            </div>
+
+            <!-- Stok Awal & Minimum Stok -->
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="prodStock" class="form-label modal-field-label">Stok Awal Fisik</label>
+                <input type="number" class="form-control modal-input" id="prodStock" min="0" required placeholder="30">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="prodMinStock" class="form-label modal-field-label">Peringatan Minimum Stok</label>
+                <input type="number" class="form-control modal-input" id="prodMinStock" min="1" required placeholder="10">
+              </div>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="prodDesc" class="form-label modal-field-label">Deskripsi Singkat</label>
+                <textarea class="form-control modal-input" id="prodDesc" rows="2" placeholder="Deskripsi menu kantin Yuzki Mak Ti..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="custom-modal-footer">
+            <div class="row g-2 justify-content-end">
+              <div class="col-12 col-sm-auto order-2 order-sm-1">
+                <button type="button" class="btn batal-button w-100" data-bs-dismiss="modal">Batal</button>
+              </div>
+              <div class="col-12 col-sm-auto order-1 order-sm-2">
+                <button type="submit" class="btn simpan-produk-primary-button d-inline-flex align-items-center justify-content-center gap-2 w-100" id="btnSubmitProduct">
+                  <i class="bi bi-check-lg"></i>
+                  <span>Simpan Produk</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal Konfirmasi Hapus Menu -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered delete-modal-dialog">
+      <div class="modal-content delete-modal-card border-0">
+        <div class="delete-modal-header">
+          <div class="row g-3 align-items-start">
+            <div class="col-auto">
+              <div class="delete-icon-badge">
+                <i class="bi bi-trash3"></i>
+                <span class="delete-badge-dot"></span>
+              </div>
+            </div>
+            <div class="col">
+              <h5 class="delete-modal-title mb-1" id="deleteConfirmModalLabel">Hapus Menu</h5>
+              <p class="delete-modal-subtitle mb-0">
+                Apakah Anda yakin ingin menghapus menu ini? Data yang dihapus tidak dapat dipulihkan.
+              </p>
+            </div>
+            <div class="col-auto">
+              <button type="button" class="btn btn-sm btn-close-delete" data-bs-dismiss="modal" aria-label="Tutup">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="delete-modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="delete-preview-card" id="deletePreviewCard">
+                <!-- Diisi dinamis lewat jQuery -->
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="delete-warning-note d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-triangle flex-shrink-0"></i>
+                <span>Menu tidak akan tampil lagi di sistem kasir dan aplikasi pemesanan kantin.</span>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 order-2 order-sm-1">
+              <button type="button" class="btn delete-btn-cancel w-100" data-bs-dismiss="modal">Batal</button>
+            </div>
+            <div class="col-12 col-sm-6 order-1 order-sm-2">
+              <button type="button" class="btn delete-btn-confirm w-100 d-inline-flex align-items-center justify-content-center gap-2" id="btnConfirmDelete">
+                <i class="bi bi-trash3"></i>
+                <span>Ya, Hapus Menu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Notifikasi Berhasil -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered success-modal-dialog">
+      <div class="modal-content success-modal-card border-0 text-center">
+        <div class="row g-2 justify-content-center">
+          <div class="col-12">
+            <div class="success-check-circle mx-auto">
+              <i class="bi bi-check-lg"></i>
+            </div>
+          </div>
+          <div class="col-12">
+            <h5 class="success-modal-title mt-2 mb-1" id="successModalLabel">Produk tersimpan</h5>
+            <p class="success-modal-desc mb-3" id="successModalDesc">Produk berhasil disimpan.</p>
+          </div>
+          <div class="col-12">
+            <button type="button" class="btn success-btn-oke w-100" id="btnSuccessOk" data-bs-dismiss="modal">
+              Oke
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/produk.js"></script>
+</body>
+</html>

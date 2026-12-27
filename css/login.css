@@ -1,0 +1,135 @@
+.login-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+              0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.brand-panel {
+  background: linear-gradient(135deg, var(--yuzki-teal) 0%, var(--yuzki-teal-dark) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-circle-bottom {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -80px;
+  bottom: -80px;
+  border-radius: 9999px;
+  background: rgba(117, 247, 231, 0.12);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.glow-circle-left {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  left: -40px;
+  top: 25%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.mascot-ring {
+  width: 168px;
+  height: 168px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+}
+
+.text-yuzki-primary {
+  color: var(--yuzki-teal);
+}
+
+.text-yuzki-muted {
+  color: var(--yuzki-muted);
+}
+
+.form-control-yuzki {
+  background-color: var(--yuzki-input-bg);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.85rem 2.75rem 0.85rem 3rem;
+  font-size: 0.95rem;
+  color: var(--yuzki-ink);
+}
+
+.form-control-yuzki::placeholder {
+  color: var(--yuzki-placeholder);
+}
+
+.form-control-yuzki:focus {
+  background-color: #ffffff;
+  border-color: var(--yuzki-btn);
+  box-shadow: 0 0 0 0.2rem rgba(27, 181, 166, 0.2);
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--yuzki-muted);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.btn-toggle-pass {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  border: none;
+  background: transparent;
+  color: var(--yuzki-muted);
+  padding: 0.25rem;
+  line-height: 0;
+}
+
+.btn-toggle-pass:hover,
+.btn-toggle-pass:focus {
+  color: var(--yuzki-teal);
+}
+
+.btn-toggle-pass i {
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.btn-toggle-pass.is-animating i {
+  transform: scale(0.75) rotate(12deg);
+  opacity: 0.35;
+}
+
+.btn-yuzki {
+  background-color: var(--yuzki-btn);
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 106, 97, 0.2),
+              0 4px 6px -4px rgba(0, 106, 97, 0.2);
+}
+
+.btn-yuzki:hover,
+.btn-yuzki:focus {
+  background-color: var(--yuzki-btn-hover);
+  color: #ffffff;
+}

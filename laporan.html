@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Penjualan Kantin - YuzkiPOS</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- CSS Kustom Terpisah -->
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/laporan.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar (Desktop: Sticky, Mobile: Offcanvas) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white shadow-sm d-flex flex-column justify-content-between" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+      <div>
+        <!-- Brand Header -->
+        <div class="brand-header d-flex align-items-center justify-content-between px-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="brand-logo bg-white rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+              <i class="bi bi-shop text-primary-teal fs-5"></i>
+            </div>
+            <span class="text-white fw-semibold fs-6" id="sidebarMenuLabel">YuzkiPOS</span>
+          </div>
+          <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav flex-column p-3 gap-1" id="sidebarNav">
+          <a href="dashboard.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-house-door"></i>
+            <span>Beranda</span>
+          </a>
+          <a href="produk.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-box-seam"></i>
+            <span>Produk</span>
+          </a>
+          <a href="transaksi.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-receipt"></i>
+            <span>Transaksi</span>
+          </a>
+          <a href="laporan.html" class="nav-link active d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Kas Laci & Keluar -->
+      <div class="p-3 d-flex flex-column gap-2">
+        <div class="kas-laci-card rounded-3 p-3 d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="kas-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+              <i class="bi bi-wallet2 text-dark-teal"></i>
+            </div>
+            <div>
+              <div class="kas-label fw-bold">Kas Laci</div>
+              <div class="kas-value fw-bold" id="saldoKas" data-saldo="Rp 450.000">Rp 450.000</div>
+              <div class="kas-sub">Saldo saat ini</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-link text-dark-teal p-0" id="toggleSaldoBtn" title="Sembunyikan/Tampilkan Saldo">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <a href="login.html" class="nav-link text-danger fw-bold d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <!-- Top Header -->
+      <header class="top-header sticky-top d-flex align-items-center justify-content-between px-3 px-lg-4 shadow-sm">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+          <button class="btn btn-light border-0 d-lg-none p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Buka menu">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 gap-sm-3 text-muted-teal small fw-semibold">
+            <div class="d-flex align-items-center gap-1 gap-sm-2">
+              <i class="bi bi-calendar3"></i>
+              <span id="liveDate">Kamis, 24 Des 2026</span>
+            </div>
+            <div class="d-none d-sm-flex align-items-center gap-2">
+              <i class="bi bi-clock"></i>
+              <span id="liveClock">23:55</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3 border-start border-teal-subtle ps-2 ps-sm-3">
+          <div class="avatar rounded-circle bg-dark-teal text-white d-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="d-none d-sm-block lh-sm">
+            <div class="fw-bold text-dark-ink small" id="kasirName">Kasir: Yuzki</div>
+            <div class="text-dark-teal fw-semibold status-text">Shift Siang • Online</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="container-fluid p-3 p-lg-4 flex-grow-1">
+        <!-- Title & Quick Actions -->
+        <div class="row g-3 align-items-center justify-content-between mb-4">
+          <div class="col-12 col-lg-7">
+            <h1 class="page-title fw-bolder text-dark-ink mb-1">Laporan Penjualan Kantin</h1>
+            <p class="text-muted-teal small mb-0">Laporan riwayat transaksi dan omset harian Kantin Yuzki Mak Ti.</p>
+          </div>
+        </div>
+
+        <!-- Key Metrics Summary Deck -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 p-sm-4 h-100">
+              <div class="row g-3 align-items-center justify-content-between">
+                <div class="col">
+                  <div class="text-muted-teal fw-semibold kpi-label mb-1">Total Transaksi</div>
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span class="kpi-number fw-bolder text-dark-ink" id="summaryTotalTx">5</span>
+                    <span class="text-muted-teal fw-semibold small">Pesanan</span>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="kpi-badge-mint rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-receipt-cutoff text-dark-teal fs-4"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 p-sm-4 h-100">
+              <div class="row g-3 align-items-center justify-content-between">
+                <div class="col">
+                  <div class="text-muted-teal fw-semibold kpi-label mb-1">Total Omset Terkumpul</div>
+                  <div class="d-flex align-items-baseline gap-1">
+                    <span class="text-dark-teal fw-bold fs-6">Rp</span>
+                    <span class="kpi-number fw-bolder text-dark-ink" id="summaryTotalOmset">73.000</span>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="kpi-badge-teal rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-cash-coin text-dark-teal fs-4"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Utility Bar -->
+        <div class="card border-0 rounded-4 custom-card p-3 mb-4">
+          <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-12 col-xl-8">
+              <div class="row g-2 align-items-center">
+                <div class="col-12 col-sm-auto">
+                  <div class="periode-box rounded-3 px-3 py-2 d-flex flex-wrap align-items-center gap-2">
+                    <i class="bi bi-calendar-range text-dark-teal"></i>
+                    <span class="periode-label fw-bold text-uppercase">PERIODE:</span>
+                    <input type="date" class="form-control form-control-sm periode-date-input fw-bold p-0 border-0 bg-transparent shadow-none" id="periodeStart" value="2026-11-19" aria-label="Tanggal mulai">
+                    <span class="text-secondary fw-bold">—</span>
+                    <input type="date" class="form-control form-control-sm periode-date-input fw-bold p-0 border-0 bg-transparent shadow-none" id="periodeEnd" value="2026-11-20" aria-label="Tanggal akhir">
+                  </div>
+                </div>
+
+                <div class="col-6 col-sm-auto">
+                  <div class="periode-box rounded-3 px-3 py-2 d-flex align-items-center gap-2">
+                    <label for="pageSizeSelect" class="periode-label fw-bold text-uppercase mb-0">TAMPILKAN:</label>
+                    <select class="form-select form-select-sm fw-bold border-0 bg-transparent shadow-none p-0 pe-3 w-auto text-dark-ink" id="pageSizeSelect">
+                      <option value="5" selected>5</option>
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                      <option value="all">All</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-6 col-sm-auto">
+                  <button type="button" class="btn btn-filter-apply w-100 rounded-3 px-3 py-2 fw-bold" id="btnApplyFilter">
+                    Filter
+                  </button>
+                </div>
+
+                <div class="col-12 col-sm-auto">
+                  <button type="button" class="btn btn-export-excel w-100 rounded-3 px-3 py-2 fw-bold d-inline-flex align-items-center justify-content-center gap-2" id="btnExportExcel">
+                    <i class="bi bi-file-earmark-excel"></i>
+                    <span>Eksport Excel</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+              <div class="search-wrap rounded-3 d-flex align-items-center px-3 py-2">
+                <i class="bi bi-search text-secondary me-2"></i>
+                <input type="search" class="form-control search-input p-0 border-0 bg-transparent shadow-none" id="searchInput" placeholder="Cari pembeli / pesanan...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Transactions Table Card -->
+        <div class="card border-0 rounded-4 custom-card overflow-hidden">
+          <!-- Table Header Info Bar -->
+          <div class="table-top-bar px-3 px-sm-4 py-3">
+            <div class="row g-2 align-items-center justify-content-between">
+              <div class="col-12 col-sm-auto">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <h2 class="h6 fw-bold text-dark-ink mb-0">Rincian Transaksi Selesai</h2>
+                  <span class="badge rounded-pill badge-total-data" id="badgeTotalData">5 Data</span>
+                </div>
+              </div>
+              <div class="col-12 col-sm-auto">
+                <div class="d-flex align-items-center gap-3 flex-wrap small fw-bold text-muted-teal">
+                  <span class="d-inline-flex align-items-center gap-1">
+                    <span class="legend-dot dot-tunai"></span>
+                    <span id="legendTunai">Tunai: 4 Transaksi</span>
+                  </span>
+                  <span class="text-secondary">•</span>
+                  <span class="d-inline-flex align-items-center gap-1">
+                    <span class="legend-dot dot-qris"></span>
+                    <span id="legendQris">QRIS: 1 Transaksi</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrollable Table Wrapper -->
+          <div class="table-responsive">
+            <table class="table align-middle mb-0 laporan-table">
+              <thead>
+                <tr>
+                  <th scope="col">TANGGAL &amp; WAKTU</th>
+                  <th scope="col">NAMA PEMBELI</th>
+                  <th scope="col">TIPE &amp; LOKASI</th>
+                  <th scope="col">RINCIAN ITEM</th>
+                  <th scope="col">METODE BAYAR</th>
+                  <th scope="col" class="text-end">TOTAL PEMBAYARAN</th>
+                  <th scope="col" class="text-center">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="laporanTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Pagination & Action Bar (Scrollable on narrow screens) -->
+          <div class="table-bottom-bar px-3 px-sm-4 py-3 overflow-x-auto">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-nowrap bottom-scroll-inner">
+              <div class="text-muted-teal small fw-semibold text-nowrap" id="paginationInfo">
+                Menampilkan <strong class="text-dark-ink">1 - 5</strong> dari <strong class="text-dark-ink">5</strong> transaksi
+              </div>
+
+              <div class="d-flex align-items-center gap-2 flex-nowrap" id="paginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Struk Pembayaran (Sesuai Desain Kantin Yuzki) -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable receipt-modal-dialog">
+      <div class="modal-content receipt-modal-card border-0">
+        <div class="receipt-body">
+          <!-- Tombol Close -->
+          <div class="row justify-content-end mb-1">
+            <div class="col-auto">
+              <button type="button" class="btn btn-sm receipt-close-btn" data-bs-dismiss="modal" aria-label="Tutup">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Brand Header Struk -->
+          <div class="row g-2 justify-content-center text-center mb-3">
+            <div class="col-12">
+              <div class="receipt-brand-icon mx-auto mb-2">
+                <i class="bi bi-shop"></i>
+              </div>
+              <h5 class="receipt-store-name mb-0" id="receiptModalLabel">KANTIN YUZKI</h5>
+              <div class="receipt-store-sub">DAPUR MAK TI ASLI</div>
+              <div class="receipt-store-addr mt-1">
+                Jl. Cempaka Putih No. 12, Area Kampus<br>
+                Telp/WA: 0812-9988-7766
+              </div>
+            </div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Meta Info Transaksi -->
+          <div class="row g-2 small mb-2">
+            <div class="col-5 text-secondary">Kasir:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptKasir">Yuzki</div>
+
+            <div class="col-5 text-secondary">Pelanggan:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptPelanggan">Zira</div>
+
+            <div class="col-5 text-secondary">Waktu/Tipe:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptWaktuTipe">20/11/2026 • Dine In</div>
+
+            <div class="col-5 text-secondary">Tempat:</div>
+            <div class="col-7 text-end fw-bold text-receipt-teal" id="rcptTempat">Gazebo Belakang</div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Daftar Item Struk -->
+          <div id="rcptItemsList" class="d-flex flex-column gap-2"></div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Ringkasan Total, Tunai & Kembalian -->
+          <div class="row g-2 align-items-center mb-2">
+            <div class="col-5">
+              <span class="receipt-total-label fw-bolder">TOTAL</span>
+            </div>
+            <div class="col-7 text-end">
+              <span class="receipt-total-value fw-bolder" id="rcptTotal">Rp 10.000</span>
+            </div>
+
+            <div class="col-6 text-secondary small">Tunai (Cash)</div>
+            <div class="col-6 text-end fw-bold text-dark-ink small" id="rcptCash">Rp 50.000</div>
+
+            <div class="col-6">
+              <span class="receipt-change-label fw-bold">KEMBALIAN</span>
+            </div>
+            <div class="col-6 text-end">
+              <span class="receipt-change-value fw-bold" id="rcptChange">Rp 40.000</span>
+            </div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Ucapan Terima Kasih -->
+          <div class="row g-1 text-center mb-4">
+            <div class="col-12">
+              <div class="receipt-thanks-title">Matur Nuwun Sampun Mampir!</div>
+              <div class="receipt-thanks-sub">Kenyang, Nikmat, Berkah Mak Ti.</div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Struk -->
+          <div class="row g-2">
+            <div class="col-12">
+              <button type="button" class="btn btn-print-thermal w-100 d-inline-flex align-items-center justify-content-center gap-2" id="btnPrintThermal">
+                <i class="bi bi-printer"></i>
+                <span>Cetak Struk (Thermal 58mm)</span>
+              </button>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn btn-close-receipt w-100" data-bs-dismiss="modal">
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/laporan.js"></script>
+</body>
+</html>

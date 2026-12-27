@@ -1,0 +1,23 @@
+:root {
+  /* Font */
+  --font-poppins: 'Poppins', sans-serif;
+  --bs-body-font-family: var(--font-poppins);
+
+  /* Warna Tema Kantin Yuzki */
+  --yuzki-teal: #006a61;
+  --yuzki-teal-dark: #006a62;
+  --yuzki-mint-bg: #eafef8;
+  --yuzki-input-bg: #e4f8f3;
+  --yuzki-btn: #1bb5a6;
+  --yuzki-btn-hover: #15998c;
+  --yuzki-ink: #0d1f1c;
+  --yuzki-muted: #3c4947;
+  --yuzki-placeholder: #92aba5;
+}
+
+body {
+  font-family: var(--font-poppins);
+  background-color: var(--yuzki-mint-bg);
+  color: var(--yuzki-ink);
+  min-height: 100vh;
+}

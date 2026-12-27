@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - YuzkiPOS</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- CSS Kustom Terpisah -->
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="d-flex align-items-center py-4 py-lg-5">
+
+  <main class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <div class="card border-0 login-card bg-white">
+          <div class="row g-0">
+
+            <!-- Kolom Kiri: Brand & Maskot -->
+            <div class="col-12 col-lg-5 brand-panel text-white p-4 p-md-5 d-flex flex-column justify-content-between">
+              <div class="glow-circle-bottom"></div>
+              <div class="glow-circle-left"></div>
+
+              <div class="d-flex align-items-center gap-2 position-relative z-1">
+                <div class="d-flex align-items-center justify-content-center flex-shrink-0">
+                  <img src="assets/yuzki-pos.svg" alt="Logo YuzkiPOS" width="50" height="50" class="img-fluid">
+                </div>
+                <span class="fw-semibold fs-6">YuzkiPOS</span>
+              </div>
+
+              <div class="text-center my-5 py-lg-3 position-relative z-1">
+                <div class="mascot-ring rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-4 p-3">
+                  <img src="assets/logo-user.svg" alt="Maskot Kantin Yuzki Mak Ti" class="img-fluid" style="max-width: 132px;">
+                </div>
+                <h2 class="fw-bold fs-3 mb-2">Kantin Yuzki Mak Ti</h2>
+                <p class="mb-0 small text-white lh-base">
+                  Kelola transaksi dan penjualan kantin<br class="d-none d-sm-inline">
+                  dengan mudah dan praktis.
+                </p>
+              </div>
+
+              <div class="d-none d-lg-block" style="height: 24px;"></div>
+            </div>
+
+            <!-- Kolom Kanan: Form Login -->
+            <div class="col-12 col-lg-7 bg-white p-4 p-sm-5 d-flex flex-column justify-content-center">
+              <div class="mb-4">
+                <div class="text-yuzki-primary fw-bold text-uppercase small mb-1" style="letter-spacing: 0.06em;">
+                  LOGIN KASIR
+                </div>
+                <h1 class="fs-2 mb-1" style="font-weight: 800;">Selamat Datang!</h1>
+                <p class="text-yuzki-muted small mb-0">
+                  Silahkan masuk untuk menggunakan aplikasi kasir
+                </p>
+              </div>
+
+              <form id="loginForm" action="#" method="post">
+                <!-- Username -->
+                <div class="mb-3">
+                  <label for="username" class="form-label fw-semibold small mb-2">Username</label>
+                  <div class="position-relative">
+                    <i class="bi bi-person input-icon-left" aria-hidden="true"></i>
+                    <input
+                      type="text"
+                      id="username"
+                      name="username"
+                      class="form-control form-control-yuzki"
+                      placeholder="Masukkan username"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="password" class="form-label fw-semibold small mb-0">Password</label>
+                    <a href="#" id="lupaSandiLink" class="text-yuzki-primary fw-semibold small text-decoration-none">Lupa Sandi?</a>
+                  </div>
+                  <div class="position-relative">
+                    <i class="bi bi-lock input-icon-left" aria-hidden="true"></i>
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      class="form-control form-control-yuzki pe-5"
+                      placeholder="Masukkan password"
+                      required
+                    >
+                    <button
+                      type="button"
+                      id="togglePasswordBtn"
+                      class="btn-toggle-pass"
+                      aria-label="Tampilkan atau sembunyikan password"
+                      aria-pressed="false"
+                    >
+                      <i id="togglePasswordIcon" class="bi bi-eye fs-5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Pesan Peringatan -->
+                <div id="loginAlert" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+                <!-- Tombol Masuk -->
+                <div class="d-grid pt-1">
+                  <button type="submit" id="btnMasuk" class="btn btn-yuzki d-flex align-items-center justify-content-center gap-2">
+                    <span>Masuk</span>
+                    <i class="bi bi-box-arrow-in-right fs-5" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // 1. Tampilkan / sembunyikan password
+      $("#togglePasswordBtn").on("click", function () {
+        const $input = $("#password");
+        const $icon = $("#togglePasswordIcon");
+        const isPassword = $input.attr("type") === "password";
+
+        if (isPassword) {
+          $input.attr("type", "text");
+          $(this).attr("aria-pressed", "true");
+          $icon.removeClass("bi-eye").addClass("bi-eye-slash");
+        } else {
+          $input.attr("type", "password");
+          $(this).attr("aria-pressed", "false");
+          $icon.removeClass("bi-eye-slash").addClass("bi-eye");
+        }
+      });
+
+      // 2. Proses submit form login ke dashboard.html
+      $("#loginForm").on("submit", function (e) {
+        e.preventDefault();
+
+        const username = $.trim($("#username").val());
+        const password = $("#password").val();
+        const $alert = $("#loginAlert");
+        const $btn = $("#btnMasuk");
+
+        if (!username || !password) {
+          $alert.text("Username dan password wajib diisi.").removeClass("d-none");
+          return;
+        }
+
+        $alert.addClass("d-none");
+        $btn.prop("disabled", true);
+        $btn.find("span").text("Masuk...");
+
+        // Simpan nama kasir agar bisa dibaca di dashboard.html
+        sessionStorage.setItem("yuzki_kasir", username);
+
+        // Arahkan ke halaman dashboard
+        window.location.href = "dashboard.html";
+      });
+
+      // 3. Klik "Lupa Sandi?"
+      $("#lupaSandiLink").on("click", function (e) {
+        e.preventDefault();
+        $("#loginAlert")
+          .removeClass("alert-danger d-none")
+          .addClass("alert-info")
+          .text("Silakan hubungi admin atau kepala kantin untuk reset password.");
+      });
+    });
+  </script>
+</body>
+</html>

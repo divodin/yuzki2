@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - YuzkiPOS</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- CSS Kustom Terpisah -->
+  <link rel="stylesheet" href="css/vars.css">
+  <link rel="stylesheet" href="css/transaksi.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar (Desktop: Sticky, Mobile: Offcanvas) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white shadow-sm d-flex flex-column justify-content-between" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+      <div>
+        <!-- Brand Header -->
+        <div class="brand-header d-flex align-items-center justify-content-between px-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="brand-logo bg-white rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+              <i class="bi bi-shop text-primary-teal fs-5"></i>
+            </div>
+            <span class="text-white fw-semibold fs-6" id="sidebarMenuLabel">YuzkiPOS</span>
+          </div>
+          <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Tutup"></button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav flex-column p-3 gap-1" id="sidebarNav">
+          <a href="dashboard.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-house-door"></i>
+            <span>Beranda</span>
+          </a>
+          <a href="produk.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-box-seam"></i>
+            <span>Produk</span>
+          </a>
+          <a href="transaksi.html" class="nav-link active d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-receipt-fill"></i>
+            <span>Transaksi</span>
+          </a>
+          <a href="laporan.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Kas Laci & Keluar -->
+      <div class="p-3 d-flex flex-column gap-2">
+        <div class="kas-laci-card rounded-3 p-3 d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="kas-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+              <i class="bi bi-wallet2 text-dark-teal"></i>
+            </div>
+            <div>
+              <div class="kas-label fw-bold">Kas Laci</div>
+              <div class="kas-value fw-bold" id="saldoKas" data-saldo="Rp 450.000">Rp 450.000</div>
+              <div class="kas-sub">Saldo saat ini</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-link text-dark-teal p-0" id="toggleSaldoBtn" title="Sembunyikan/Tampilkan Saldo">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <a href="login.html" class="nav-link text-danger fw-bold d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <!-- Top Header -->
+      <header class="top-header sticky-top d-flex align-items-center justify-content-between px-3 px-lg-4 shadow-sm">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+          <button class="btn btn-light border-0 d-lg-none p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-label="Buka menu">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 gap-sm-3 text-muted-teal small fw-semibold">
+            <div class="d-flex align-items-center gap-1 gap-sm-2">
+              <i class="bi bi-calendar3"></i>
+              <span id="liveDate">Kamis, 24 Des 2026</span>
+            </div>
+            <div class="d-none d-sm-flex align-items-center gap-2">
+              <i class="bi bi-clock"></i>
+              <span id="liveClock">15:57</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="d-flex align-items-center gap-2 gap-sm-3 border-start border-teal-subtle ps-2 ps-sm-3">
+          <div class="avatar rounded-circle bg-dark-teal text-white d-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="d-none d-sm-block lh-sm">
+            <div class="fw-bold text-dark-ink small" id="kasirName">Kasir: Yuzki</div>
+            <div class="text-dark-teal fw-semibold status-text">Shift Siang • Online</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="container-fluid p-3 p-lg-4 flex-grow-1">
+        <!-- Top Shift Metric Highlights -->
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 h-100">
+              <div class="row g-3 align-items-center">
+                <div class="col-auto p-4">
+                  <div class="kpi-icon-teal rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-graph-up-arrow text-dark-teal fs-4"></i>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="text-muted-teal fw-bold kpi-label text-uppercase">TOTAL PENJUALAN HARI INI</div>
+                  <div class="kpi-value fw-bolder text-dark-ink" id="totalPenjualanHariIni">Rp 1.482.000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card p-3 h-100">
+              <div class="row g-3 align-items-center">
+                <div class="col-auto p-4">
+                  <div class="kpi-icon-mint rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-receipt-cutoff text-dark-teal fs-4"></i>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="text-muted-teal fw-bold kpi-label text-uppercase">TOTAL TRANSAKSI</div>
+                  <div class="kpi-value fw-bolder text-dark-ink" id="totalTransaksiCount">94 Struk</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-Panel Cashier Workspace -->
+        <div class="row g-4 align-items-start">
+          <!-- Kolom Kiri: Form Pemesanan Kasir -->
+          <div class="col-12 col-xl-6">
+            <div class="card border-0 rounded-4 custom-card p-3 p-sm-4">
+              <div class="row g-2 align-items-center mb-3 pb-1">
+                <div class="col-auto">
+                  <div class="icon-square-teal rounded-3 d-flex align-items-center justify-content-center text-white">
+                    <i class="bi bi-bag-plus fs-5"></i>
+                  </div>
+                </div>
+                <div class="col">
+                  <h2 class="h6 fw-bold text-dark-ink mb-0">Form Pemesanan Kasir</h2>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <!-- Nama Pembeli & Tanggal Transaksi -->
+                <div class="col-12 col-sm-6">
+                  <label for="buyerName" class="form-label field-label">Nama Pembeli</label>
+                  <div class="input-with-icon">
+                    <i class="bi bi-person input-leading-icon"></i>
+                    <input type="text" class="form-control pos-input" id="buyerName" placeholder="Pembeli baru">
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label for="txDate" class="form-label field-label">Tanggal Transaksi</label>
+                  <div class="input-with-icon">
+                    <i class="bi bi-calendar3 input-leading-icon"></i>
+                    <input type="text" class="form-control pos-input" id="txDate" value="20/11/2026">
+                  </div>
+                </div>
+
+                <!-- Tipe Pembelian & Tempat Makan / Meja -->
+                <div class="col-12 col-sm-5">
+                  <label class="form-label field-label d-block">Tipe Pembelian</label>
+                  <div class="order-type-toggle p-1 rounded-3 d-flex gap-1" role="group" aria-label="Tipe Pembelian">
+                    <button type="button" class="btn btn-sm order-type-btn active flex-fill d-inline-flex align-items-center justify-content-center gap-1" data-type="Dine In">
+                      <i class="bi bi-cup-hot"></i>
+                      <span>Dine In</span>
+                    </button>
+                    <button type="button" class="btn btn-sm order-type-btn flex-fill d-inline-flex align-items-center justify-content-center gap-1" data-type="Take Away">
+                      <i class="bi bi-bag"></i>
+                      <span>Take Away</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-7">
+                  <label for="diningSpot" class="form-label field-label">Tempat Makan / Meja</label>
+                  <div class="input-with-icon">
+                    <i class="bi bi-geo-alt input-leading-icon"></i>
+                    <input type="text" class="form-control pos-input" id="diningSpot" placeholder="Tempat">
+                  </div>
+                </div>
+
+                <!-- Pilih Produk -->
+                <div class="col-12">
+                  <label for="selectProduct" class="form-label field-label">Pilih Produk</label>
+                  <div class="input-with-icon">
+                    <i class="bi bi-shop input-leading-icon text-dark-teal"></i>
+                    <select class="form-select pos-select fw-semibold" id="selectProduct">
+                      <option value="nasi-pecel" data-name="Nasi Pecel" data-price="7000" selected>Nasi Pecel (Rp 7.000)</option>
+                      <option value="ayam-penyet" data-name="Nasi Ayam Penyet" data-price="10000">Nasi Ayam Penyet (Rp 10.000)</option>
+                      <option value="air-mineral" data-name="Air Mineral" data-price="3000">Air Mineral (Rp 3.000)</option>
+                      <option value="es-teh" data-name="Es Teh Manis" data-price="4000">Es Teh Manis (Rp 4.000)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Counter Kuantitas -->
+                <div class="col-12">
+                  <div class="qty-box rounded-3 p-3">
+                    <div class="row g-2 align-items-center justify-content-between">
+                      <div class="col">
+                        <div class="field-label mb-0">Kuantitas Porsi</div>
+                        <div class="qty-subtext">Atur jumlah porsi pesanan</div>
+                      </div>
+                      <div class="col-auto">
+                        <div class="qty-stepper bg-white rounded-3 p-1 shadow-sm d-flex align-items-center gap-2">
+                          <button type="button" class="btn qty-btn-minus" id="btnQtyMinus" aria-label="Kurangi porsi">
+                            <i class="bi bi-dash"></i>
+                          </button>
+                          <span class="qty-value fw-bolder text-center" id="qtyValue">1</span>
+                          <button type="button" class="btn qty-btn-plus" id="btnQtyPlus" aria-label="Tambah porsi">
+                            <i class="bi bi-plus"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tombol Tambah Ke Pesanan -->
+                <div class="col-12">
+                  <button type="button" class="btn btn-add-order w-100 py-3 rounded-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 shadow-sm" id="btnAddToCart">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Tambah Ke Pesanan</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Current Sale (Keranjang) & Pembayaran -->
+          <div class="col-12 col-xl-6">
+            <div class="card border-0 rounded-4 custom-card p-3 p-sm-4">
+              <!-- Cart Header -->
+              <div class="row g-2 align-items-center justify-content-between mb-3 pb-1">
+                <div class="col">
+                  <div class="row g-2 align-items-center">
+                    <div class="col-auto">
+                      <div class="cart-icon-badge rounded-3 d-flex align-items-center justify-content-center text-dark-teal">
+                        <i class="bi bi-cart3 fs-5"></i>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <h2 class="h6 fw-bold text-dark-ink mb-0">Current Sale (Keranjang)</h2>
+                      <div class="cart-count-sub" id="cartCountLabel">0 Menu Dipilih</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <button type="button" class="btn btn-sm btn-clear-cart d-inline-flex align-items-center gap-1 fw-semibold" id="btnClearCart">
+                    <i class="bi bi-trash3"></i>
+                    <span>Kosongkan</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Empty Cart Guide -->
+              <div class="empty-cart-box rounded-3 p-3 mb-3" id="emptyCartBox">
+                Belum ada pesanan.<br>
+                Isi form, lalu klik Tambah ke Pesanan.
+              </div>
+
+              <!-- Cart Items List -->
+              <div class="cart-items-list d-flex flex-column gap-2 mb-3 d-none" id="cartItemsList"></div>
+
+              <!-- Subtotal Summary -->
+              <div class="subtotal-box rounded-3 p-3 mb-3">
+                <div class="row g-2 align-items-center justify-content-between">
+                  <div class="col-auto">
+                    <span class="subtotal-label fw-bold">Ringkasan Subtotal:</span>
+                  </div>
+                  <div class="col-auto">
+                    <span class="subtotal-amount fw-bolder" id="subtotalDisplay">Rp 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pembayaran & Kembalian -->
+              <div class="row g-3 mb-3">
+                <div class="col-12">
+                  <label for="cashInput" class="form-label field-label d-inline-flex align-items-center gap-1 mb-2">
+                    <i class="bi bi-cash-stack text-dark-teal"></i>
+                    <span>Uang Pembeli (Tunai / QRIS)</span>
+                  </label>
+                  <div class="cash-input-wrap rounded-3 d-flex align-items-center px-3 py-2">
+                    <span class="cash-prefix fw-bold me-2">Rp</span>
+                    <input type="number" class="form-control cash-input fw-bolder p-0 border-0 bg-transparent shadow-none" id="cashInput" min="0" value="0">
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="change-box rounded-3 p-3 shadow-sm">
+                    <div class="row g-2 align-items-center justify-content-between">
+                      <div class="col-auto">
+                        <div class="row g-2 align-items-center">
+                          <div class="col-auto">
+                            <div class="change-icon-circle rounded-circle d-flex align-items-center justify-content-center text-white">
+                              <i class="bi bi-wallet2"></i>
+                            </div>
+                          </div>
+                          <div class="col">
+                            <div class="change-label">KEMBALIAN KASIR</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-auto text-end">
+                        <div class="change-amount fw-bolder" id="changeDisplay">Rp 0</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tombol Aksi Transaksi & Cetak Struk -->
+              <div class="row g-2 pt-1">
+                <div class="col-12 col-sm-6">
+                  <button type="button" class="btn btn-add-tx w-100 py-3 rounded-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2" id="btnAddTransaction">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Tambah Transaksi</span>
+                  </button>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <button type="button" class="btn btn-show-receipt w-100 py-3 rounded-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2 shadow-sm" id="btnShowReceipt">
+                    <i class="bi bi-receipt"></i>
+                    <span>Tampilkan Struk</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 1. Popup Transaksi Berhasil Ditambahkan -->
+  <div class="modal fade" id="txSuccessModal" tabindex="-1" aria-labelledby="txSuccessModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered success-popup-dialog">
+      <div class="modal-content success-popup-card border-0 text-center">
+        <div class="row g-3 justify-content-center">
+          <div class="col-12">
+            <div class="success-cart-badge mx-auto">
+              <i class="bi bi-cart-check"></i>
+            </div>
+          </div>
+          <div class="col-12">
+            <h5 class="success-popup-title mb-0" id="txSuccessModalLabel">
+              Transaksi berhasil<br>ditambahkan
+            </h5>
+          </div>
+          <div class="col-12 pt-1">
+            <button type="button" class="btn btn-mengerti w-100" id="btnMengerti" data-bs-dismiss="modal">
+              Mengerti
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal Struk Pembayaran -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable receipt-modal-dialog">
+      <div class="modal-content receipt-modal-card border-0">
+        <div class="receipt-body">
+          <!-- Tombol Close -->
+          <div class="row justify-content-end mb-1">
+            <div class="col-auto">
+              <button type="button" class="btn btn-sm receipt-close-btn" data-bs-dismiss="modal" aria-label="Tutup">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Brand Header Struk -->
+          <div class="row g-2 justify-content-center text-center mb-3">
+            <div class="col-12">
+              <div class="receipt-brand-icon mx-auto mb-2">
+                <i class="bi bi-shop"></i>
+              </div>
+              <h5 class="receipt-store-name mb-0" id="receiptModalLabel">KANTIN YUZKI</h5>
+              <div class="receipt-store-sub">DAPUR MAK TI ASLI</div>
+              <div class="receipt-store-addr mt-1">
+                Jl. Cempaka Putih No. 12, Area Kampus<br>
+                Telp/WA: 0812-9988-7766
+              </div>
+            </div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Meta Info Transaksi -->
+          <div class="row g-2 small mb-2">
+            <div class="col-5 text-secondary">Kasir:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptKasir">Yuzki</div>
+
+            <div class="col-5 text-secondary">Pelanggan:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptPelanggan">Zira</div>
+
+            <div class="col-5 text-secondary">Waktu/Tipe:</div>
+            <div class="col-7 text-end fw-bold text-dark-ink" id="rcptWaktuTipe">20/11/2026 • Dine In</div>
+
+            <div class="col-5 text-secondary">Tempat:</div>
+            <div class="col-7 text-end fw-bold text-receipt-teal" id="rcptTempat">Gazebo Belakang</div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Daftar Item Struk -->
+          <div id="rcptItemsList" class="d-flex flex-column gap-2"></div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Ringkasan Total, Tunai & Kembalian -->
+          <div class="row g-2 align-items-center mb-2">
+            <div class="col-5">
+              <span class="receipt-total-label fw-bolder">TOTAL</span>
+            </div>
+            <div class="col-7 text-end">
+              <span class="receipt-total-value fw-bolder" id="rcptTotal">Rp 10.000</span>
+            </div>
+
+            <div class="col-6 text-secondary small">Tunai (Cash)</div>
+            <div class="col-6 text-end fw-bold text-dark-ink small" id="rcptCash">Rp 50.000</div>
+
+            <div class="col-6">
+              <span class="receipt-change-label fw-bold">KEMBALIAN</span>
+            </div>
+            <div class="col-6 text-end">
+              <span class="receipt-change-value fw-bold" id="rcptChange">Rp 40.000</span>
+            </div>
+          </div>
+
+          <hr class="receipt-dashed my-3">
+
+          <!-- Ucapan Terima Kasih -->
+          <div class="row g-1 text-center mb-4">
+            <div class="col-12">
+              <div class="receipt-thanks-title">Matur Nuwun Sampun Mampir!</div>
+              <div class="receipt-thanks-sub">Kenyang, Nikmat, Berkah Mak Ti.</div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Struk -->
+          <div class="row g-2">
+            <div class="col-12">
+              <button type="button" class="btn btn-print-thermal w-100 d-inline-flex align-items-center justify-content-center gap-2" id="btnPrintThermal">
+                <i class="bi bi-printer"></i>
+                <span>Cetak Struk (Thermal 58mm)</span>
+              </button>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn btn-close-receipt w-100" data-bs-dismiss="modal">
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/transaksi.js"></script>
+</body>
+</html>

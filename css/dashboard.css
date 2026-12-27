@@ -1,0 +1,217 @@
+:root {
+  --bg-mint: #eafef8;
+  --primary-teal: #1bb5a6;
+  --dark-teal: #006a61;
+  --soft-teal: #def2ed;
+  --item-mint: #e4f8f3;
+  --dark-ink: #0d1f1c;
+  --muted-teal: #3c4947;
+  --sidebar-width: 245px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-mint);
+  color: var(--dark-ink);
+  overflow-x: hidden;
+}
+
+/* Color Helpers */
+.text-primary-teal { color: var(--primary-teal) !important; }
+.text-dark-teal { color: var(--dark-teal) !important; }
+.text-dark-ink { color: var(--dark-ink) !important; }
+.text-muted-teal { color: var(--muted-teal) !important; }
+.bg-dark-teal { background-color: var(--dark-teal) !important; }
+.border-teal-subtle { border-color: var(--soft-teal) !important; }
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  z-index: 1030;
+}
+
+@media (min-width: 992px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+.brand-header {
+  background-color: var(--primary-teal);
+  height: 60px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+}
+
+#sidebarNav .nav-link {
+  color: var(--muted-teal);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+#sidebarNav .nav-link:hover {
+  background-color: var(--item-mint);
+  color: var(--dark-teal);
+}
+
+#sidebarNav .nav-link.active {
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(27, 181, 166, 0.25);
+}
+
+/* Kas Laci Card */
+.kas-laci-card {
+  background-color: var(--item-mint);
+}
+
+.kas-icon {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(27, 181, 166, 0.2);
+}
+
+.kas-label { font-size: 11px; color: var(--muted-teal); }
+.kas-value { font-size: 12px; color: var(--dark-ink); }
+.kas-sub { font-size: 10px; color: var(--muted-teal); }
+
+/* Top Header */
+.top-header {
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.status-text {
+  font-size: 11px;
+}
+
+/* Page Titles & Buttons */
+.page-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.03em;
+}
+
+.btn-teal {
+  background-color: var(--primary-teal);
+  border-color: var(--primary-teal);
+}
+
+.btn-teal:hover {
+  background-color: var(--dark-teal);
+  border-color: var(--dark-teal);
+}
+
+/* Cards */
+.custom-card {
+  box-shadow: 0 4px 20px -4px rgba(27, 181, 166, 0.1);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  background-color: var(--soft-teal);
+}
+
+.stat-value {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.badge-soft-teal {
+  background-color: var(--soft-teal);
+  font-size: 11px;
+}
+
+.badge-overlay-teal {
+  background-color: rgba(27, 181, 166, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Chart */
+.chart-filter {
+  background-color: var(--soft-teal);
+  font-size: 12px;
+  padding: 6px 32px 6px 12px;
+}
+
+.chart-highlight {
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.chart-wrapper {
+  height: 370px;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  background-color: #233430;
+  z-index: 2;
+}
+
+.tooltip-label {
+  color: #75f7e7;
+  font-size: 11px;
+}
+
+.tooltip-value {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.x-axis-labels {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Low Stock List */
+.count-badge {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+.low-stock-item {
+  background-color: var(--item-mint);
+}
+
+.product-thumb {
+  width: 42px;
+  height: 42px;
+  background-color: var(--soft-teal);
+  flex-shrink: 0;
+}
+
+.stock-meta {
+  font-size: 11px;
+}
+
+.badge-restock {
+  background-color: #ffddb6;
+  color: #2a1800;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-low {
+  background-color: #d9ece7;
+  color: var(--muted-teal);
+  font-size: 11px;
+  font-weight: 600;
+}

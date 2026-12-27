@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - YuzkiPOS</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="d-flex min-vh-100">
+    <!-- Sidebar (Desktop: Fixed, Mobile: Offcanvas) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start bg-white shadow-sm d-flex flex-column justify-content-between" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+      <div>
+        <!-- Brand Header -->
+        <div class="brand-header d-flex align-items-center justify-content-between px-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="brand-logo bg-white rounded-3 d-flex align-items-center justify-content-center shadow-sm">
+              <i class="bi bi-shop text-primary-teal fs-5"></i>
+            </div>
+            <span class="text-white fw-semibold fs-6 tracking-tight">YuzkiPOS</span>
+          </div>
+          <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav flex-column p-3 gap-1" id="sidebarNav">
+          <a href="dashboard.html" class="nav-link active d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Beranda</span>
+          </a>
+          <a href="produk.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-box-seam"></i>
+            <span>Produk</span>
+          </a>
+          <a href="transaksi.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-receipt"></i>
+            <span>Transaksi</span>
+          </a>
+          <a href="laporan.html" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Kas Laci & Keluar -->
+      <div class="p-3 d-flex flex-column gap-2">
+        <div class="kas-laci-card rounded-3 p-3 d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="kas-icon rounded-circle d-flex align-items-center justify-content-center">
+              <i class="bi bi-wallet2 text-dark-teal"></i>
+            </div>
+            <div>
+              <div class="kas-label fw-bold">Kas Laci</div>
+              <div class="kas-value fw-bold" id="saldoKas" data-saldo="Rp 450.000">Rp 450.000</div>
+              <div class="kas-sub">Saldo saat ini</div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-link text-dark-teal p-0" id="toggleSaldoBtn" title="Sembunyikan/Tampilkan Saldo">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <a href="login.html" class="nav-link text-danger fw-bold d-flex align-items-center gap-3 rounded-3 px-3 py-2 btn-logout">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper flex-grow-1 d-flex flex-column w-100">
+      <!-- Top Header -->
+      <header class="top-header sticky-top d-flex align-items-center justify-content-between px-3 px-lg-4 shadow-sm">
+        <div class="d-flex align-items-center gap-3">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="btn btn-light border-0 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-3 text-muted-teal small fw-semibold">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-calendar3"></i>
+              <span id="liveDate">Kamis, 20 Nov 2026</span>
+            </div>
+            <div class="d-none d-sm-flex align-items-center gap-2">
+              <i class="bi bi-clock"></i>
+              <span id="liveClock">13:35</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="d-flex align-items-center gap-3 border-start border-teal-subtle ps-3">
+          <div class="avatar rounded-circle bg-dark-teal text-white d-flex align-items-center justify-content-center">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="d-none d-sm-block lh-sm">
+            <div class="fw-bold text-dark-ink small">Kasir: Yuzki</div>
+            <div class="text-dark-teal fw-semibold status-text">Shift Siang • Online</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="container-fluid p-3 flex-grow-1">
+        <!-- Operational Header & Quick Actions -->
+        <div class="row align-items-center justify-content-between g-3 mb-3">
+          <div class="col-12 col-md">
+            <h1 class="page-title fw-bold text-dark-ink mb-1">Beranda</h1>
+            <p class="text-muted-teal mb-0 small">Selamat datang! Berikut ringkasan aktivitas hari ini</p>
+          </div>
+          <div class="col-12 col-md-auto d-flex flex-wrap gap-2">
+            <a href="laporan.html" class="btn btn-white bg-white text-muted-teal fw-semibold rounded-3 shadow-sm px-3 py-2 d-flex align-items-center gap-2 btn-action" data-action="Membuka halaman Laporan...">
+              <i class="bi bi-file-earmark-text"></i>
+              <span>Lihat Laporan</span>
+            </a>
+            <a href="transaksi.html" class="btn btn-teal text-white fw-semibold rounded-3 shadow-sm px-4 py-2 d-flex align-items-center gap-2 btn-action" data-action="Membuka formulir Transaksi Baru...">
+              <i class="bi bi-plus-lg"></i>
+              <span>Transaksi Baru</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="row g-3 mb-4">
+          <!-- Stat 1: Pendapatan -->
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card h-100 p-3">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div class="stat-icon rounded-3 d-flex align-items-center justify-content-center">
+                  <i class="bi bi-cash-stack text-dark-teal fs-4"></i>
+                </div>
+                <span class="badge rounded-pill badge-soft-teal text-dark-teal d-flex align-items-center gap-1 px-2 py-1">
+                  <i class="bi bi-graph-up-arrow"></i> +14%
+                </span>
+              </div>
+              <div class="text-muted-teal small fw-semibold mb-1">Pendapatan Hari Ini</div>
+              <div class="stat-value fw-bold text-dark-ink mb-1">Rp 300.000</div>
+              <div class="text-muted-teal small">Naik dari Rp263.000 kemarin</div>
+            </div>
+          </div>
+
+          <!-- Stat 2: Produk Terjual -->
+          <div class="col-12 col-md-6">
+            <div class="card border-0 rounded-4 custom-card h-100 p-3">
+              <div class="d-flex align-items-start justify-content-between mb-3">
+                <div class="stat-icon rounded-3 d-flex align-items-center justify-content-center">
+                  <i class="bi bi-bag-check text-dark-teal fs-4"></i>
+                </div>
+                <span class="badge rounded-pill badge-soft-teal text-dark-teal d-flex align-items-center gap-1 px-2 py-1">
+                  <i class="bi bi-receipt-cutoff"></i> 32 Transaksi
+                </span>
+              </div>
+              <div class="text-muted-teal small fw-semibold mb-1">Total Produk Terjual</div>
+              <div class="mb-1">
+                <span class="stat-value fw-bolder text-dark-ink">50</span>
+                <span class="text-muted-teal fw-semibold fs-6 ms-1">item</span>
+              </div>
+              <div class="text-muted-teal small">Total produk terjual hari ini</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Layout: Chart (8 cols) & Low Inventory (4 cols) -->
+        <div class="row g-3">
+          <!-- Left Column: Sales Chart -->
+          <div class="col-12 col-xl-8">
+            <div class="card border-0 rounded-4 custom-card p-4 h-100">
+              <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <h2 class="h6 fw-bold text-dark-ink mb-0">Grafik Penjualan</h2>
+                    <span class="badge rounded-pill badge-overlay-teal text-dark-teal">Diperbarui Otomatis</span>
+                  </div>
+                  <p class="text-muted-teal small mb-0" id="chartSubtitle">Grafik penjualan selama 7 hari terakhir</p>
+                </div>
+
+                <select class="form-select form-select-sm chart-filter w-auto rounded-3 border-0 fw-semibold text-dark-ink" id="chartRangeSelect">
+                  <option value="7" selected>7 Hari Terakhir</option>
+                  <option value="30">30 Hari Terakhir</option>
+                </select>
+              </div>
+
+              <div class="d-flex align-items-baseline gap-3 mb-3">
+                <div class="chart-highlight fw-bold text-dark-teal" id="peakValue">Rp 300.000</div>
+                <div class="text-muted-teal small fw-semibold">Penjualan Tertinggi</div>
+              </div>
+
+              <!-- Responsive SVG Curve Chart -->
+              <!-- Responsive Chart.js Canvas -->
+              <div class="chart-wrapper position-relative mt-2">
+                <canvas id="salesChart" aria-label="Grafik Penjualan"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Low Inventory Warning -->
+          <div class="col-12 col-xl-4">
+            <div class="card border-0 rounded-4 custom-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                  <h2 class="h6 fw-bold text-dark-ink mb-0">Stok Menipis</h2>
+                </div>
+                <span class="badge rounded-circle bg-danger-subtle text-danger-emphasis d-flex align-items-center justify-content-center count-badge">2</span>
+              </div>
+              <p class="text-muted-teal small mb-3">Produk yang stoknya hampir habis</p>
+
+              <div class="d-flex flex-column gap-2">
+                <!-- Item 1 -->
+                <div class="low-stock-item rounded-3 p-3 d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="product-thumb rounded-3 d-flex align-items-center justify-content-center">
+                      <i class="bi bi-cup-hot text-dark-teal fs-5"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark-ink small">Nasi Pecel</div>
+                      <div class="text-muted-teal fw-semibold stock-meta">Sisa 7 • Min. 10 porsi</div>
+                    </div>
+                  </div>
+                  <span class="badge rounded-pill badge-restock text-nowrap">Perlu Restock</span>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="low-stock-item rounded-3 p-3 d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="product-thumb rounded-3 d-flex align-items-center justify-content-center">
+                      <i class="bi bi-droplet text-dark-teal fs-5"></i>
+                    </div>
+                    <div>
+                      <div class="fw-bold text-dark-ink small">Air Mineral 600ml</div>
+                      <div class="text-muted-teal fw-semibold stock-meta">Sisa 15 • Min. 20 btl</div>
+                    </div>
+                  </div>
+                  <span class="badge rounded-pill badge-low text-nowrap">Stok Menipis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container for Quick Feedback -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Aksi dijalankan</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
